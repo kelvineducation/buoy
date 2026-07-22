@@ -1,7 +1,9 @@
 version: '3.3'
 services:
   dev-ssl:
-    image: lightster/dev-ssl:0.1.0
+    build:
+      context: git@github.com:kelvineducation/dev-ssl.git#v0.2.0-beta.1
+      ssh: [ "default" ]
     restart: "no"
     volumes:
       - ./data/ssl/certs:/cert
@@ -9,7 +11,9 @@ services:
       DOMAIN: ${DOMAIN:-b.com}
 
   buoy:
-    image: kelvineducation/nginx-envsubst:0.2.1
+    build:
+      context: git@github.com:kelvineducation/nginx-envsubst.git#v0.2.1
+      ssh: [ "default" ]
     restart: unless-stopped
     volumes:
       - ./data/ssl/certs:/etc/ssl/certs
